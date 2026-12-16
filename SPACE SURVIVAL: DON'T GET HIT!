@@ -1,0 +1,24 @@
+/*
+Project Title: SPACE SURVIVAL: DON'T GET HIT!
+
+Group Members:
+1. Juan Lianardo Rodriguez
+2. Wilmar De Guzman
+
+Date: December 17, 2026
+
+Description:
+Space Survival is a 2D arcade game where the player must avoid falling asteroids and survive for as long as possible.
+
+Instructions:
+1. Press ENTER to start the game.
+2. Use the ARROW KEYS to move the player.
+3. Avoid the falling asteroids.
+4. The player starts with three lives.
+5. Try to achieve the highest survival score.
+6. Press ENTER to restart after Game Over.
+
+AI Use Statement:
+ChatGPT was used to assist with project planning, code explanations, and suggestions for improving the program. The group reviewed and tested the code and made sure that both members understood how the program works.
+*/
+
