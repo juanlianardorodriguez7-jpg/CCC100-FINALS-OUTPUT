@@ -45,4 +45,6 @@ Processing (Java-based)
 Processing 4
 
 ## Screenshot
+<img width="602" height="632" alt="image" src="https://github.com/user-attachments/assets/9daab632-a2aa-40ae-8c78-dc75b921dfa1" />
 <img width="603" height="630" alt="image" src="https://github.com/user-attachments/assets/a49fb9f2-8741-4cc7-9c32-96a218181c87" />
+<img width="600" height="631" alt="image" src="https://github.com/user-attachments/assets/8c979717-bd4e-4866-b3d1-c99e0527ae0e" />
