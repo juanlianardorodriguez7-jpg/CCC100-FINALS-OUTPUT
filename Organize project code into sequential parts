@@ -151,3 +151,18 @@ void playGame() {
   text("LIVES: " + lives, 20, 60);
 }
 
+    float distance = dist(
+      playerX, playerY,
+      asteroidX[i], asteroidY[i]
+    );
+
+    if (distance < 30) {
+      lives--;
+
+      asteroidY[i] = -50;
+      asteroidX[i] = random(width);
+
+      if (lives <= 0) {
+        gameState = 2;
+      }
+    }
