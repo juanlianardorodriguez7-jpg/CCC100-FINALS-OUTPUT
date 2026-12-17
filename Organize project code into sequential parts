@@ -20,3 +20,42 @@ void setup() {
   size(600, 600);
   smooth();
 }
+void draw() {
+  background(5, 8, 25);
+
+  drawStars();
+
+  if (gameState == 0) {
+    drawMenu();
+  }
+}
+
+void drawStars() {
+  fill(255);
+  noStroke();
+
+  for (int i = 0; i < 60; i++) {
+    float x = (i * 97) % width;
+    float y = (i * 53) % height;
+    ellipse(x, y, 2, 2);
+  }
+}
+
+void drawMenu() {
+  fill(0, 220, 255);
+  textAlign(CENTER);
+  textSize(40);
+  text("DON'T GET HIT!", 300, 200);
+
+  fill(255);
+  textSize(20);
+  text("SPACE SURVIVAL", 300, 250);
+
+  textSize(16);
+  text("Dodge the falling asteroids!", 300, 320);
+  text("Use ARROW KEYS to move", 300, 350);
+
+  fill(0, 220, 255);
+  textSize(22);
+  text("PRESS ENTER TO PLAY", 300, 430);
+}
