@@ -175,3 +175,8 @@ int lives = 3;
         gameState = 2;
       }
 text("LIVES: " + lives, 20, 60);
+int score = 0;
+int startTime;
+startTime = millis();
+score = (millis() - startTime) / 1000;
+text("SCORE: " + score, 20, 30);
