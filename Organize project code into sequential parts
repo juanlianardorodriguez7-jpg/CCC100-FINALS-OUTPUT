@@ -19,7 +19,10 @@ int startTime;
 void setup() {
   size(600, 600);
   smooth();
+  resetGame();
 }
+
+
 void draw() {
   background(5, 8, 25);
 
@@ -27,6 +30,12 @@ void draw() {
 
   if (gameState == 0) {
     drawMenu();
+  } 
+  else if (gameState == 1) {
+    playGame();
+  } 
+  else if (gameState == 2) {
+    drawGameOver();
   }
 }
 
@@ -59,34 +68,21 @@ void drawMenu() {
   textSize(22);
   text("PRESS ENTER TO PLAY", 300, 430);
 }
-boolean left, right, up, down;
 
-void playGame() {
+void resetGame() {
+  playerX = 300;
+  playerY = 520;
 
-  if (left) playerX -= 5;
-  if (right) playerX += 5;
-  if (up) playerY -= 5;
-  if (down) playerY += 5;
+  score = 0;
+  lives = 3;
 
-  playerX = constrain(playerX, 15, width - 15);
-  playerY = constrain(playerY, 15, height - 15);
+  startTime = millis();
 
-  fill(0, 220, 255);
-  stroke(255);
-  ellipse(playerX, playerY, 30, 30);
-  noStroke();
+  for (int i = 0; i < asteroidCount; i++) {
+    asteroidX[i] = random(width);
+    asteroidY[i] = random(-600, 0);
+    asteroidSpeed[i] = random(2, 4);
+  }
 }
 
-void keyPressed() {
-  if (keyCode == LEFT) left = true;
-  if (keyCode == RIGHT) right = true;
-  if (keyCode == UP) up = true;
-  if (keyCode == DOWN) down = true;
-}
-
-void keyReleased() {
-  if (keyCode == LEFT) left = false;
-  if (keyCode == RIGHT) right = false;
-  if (keyCode == UP) up = false;
-  if (keyCode == DOWN) down = false;
-}
+  
