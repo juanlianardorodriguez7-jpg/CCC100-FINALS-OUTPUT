@@ -59,3 +59,34 @@ void drawMenu() {
   textSize(22);
   text("PRESS ENTER TO PLAY", 300, 430);
 }
+boolean left, right, up, down;
+
+void playGame() {
+
+  if (left) playerX -= 5;
+  if (right) playerX += 5;
+  if (up) playerY -= 5;
+  if (down) playerY += 5;
+
+  playerX = constrain(playerX, 15, width - 15);
+  playerY = constrain(playerY, 15, height - 15);
+
+  fill(0, 220, 255);
+  stroke(255);
+  ellipse(playerX, playerY, 30, 30);
+  noStroke();
+}
+
+void keyPressed() {
+  if (keyCode == LEFT) left = true;
+  if (keyCode == RIGHT) right = true;
+  if (keyCode == UP) up = true;
+  if (keyCode == DOWN) down = true;
+}
+
+void keyReleased() {
+  if (keyCode == LEFT) left = false;
+  if (keyCode == RIGHT) right = false;
+  if (keyCode == UP) up = false;
+  if (keyCode == DOWN) down = false;
+}
