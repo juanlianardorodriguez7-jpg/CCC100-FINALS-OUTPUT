@@ -166,3 +166,12 @@ void playGame() {
         gameState = 2;
       }
     }
+
+int lives = 3;
+
+      lives--;
+
+      if (lives <= 0) {
+        gameState = 2;
+      }
+text("LIVES: " + lives, 20, 60);
