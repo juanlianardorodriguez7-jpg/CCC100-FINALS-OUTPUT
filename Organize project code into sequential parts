@@ -1,1 +1,22 @@
+int gameState = 0;
 
+int playerX = 300;
+int playerY = 520;
+
+int score = 0;
+int lives = 3;
+
+int asteroidCount = 8;
+
+float[] asteroidX = new float[asteroidCount];
+float[] asteroidY = new float[asteroidCount];
+float[] asteroidSpeed = new float[asteroidCount];
+
+boolean left, right, up, down;
+
+int startTime;
+
+void setup() {
+  size(600, 600);
+  smooth();
+}
