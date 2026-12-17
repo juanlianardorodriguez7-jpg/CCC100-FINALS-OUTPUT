@@ -22,7 +22,6 @@ void setup() {
   resetGame();
 }
 
-
 void draw() {
   background(5, 8, 25);
 
@@ -151,32 +150,40 @@ void playGame() {
   text("LIVES: " + lives, 20, 60);
 }
 
-    float distance = dist(
-      playerX, playerY,
-      asteroidX[i], asteroidY[i]
-    );
+void drawGameOver() {
+  fill(255, 60, 60);
+  textAlign(CENTER);
 
-    if (distance < 30) {
-      lives--;
+  textSize(42);
+  text("GAME OVER", 300, 240);
 
-      asteroidY[i] = -50;
-      asteroidX[i] = random(width);
+  fill(255);
+  textSize(24);
+  text("FINAL SCORE: " + score, 300, 300);
 
-      if (lives <= 0) {
-        gameState = 2;
-      }
+  fill(0, 220, 255);
+  textSize(20);
+  text("PRESS ENTER TO RESTART", 300, 380);
+}
+
+void keyPressed() {
+
+  if (gameState == 0 || gameState == 2) {
+    if (key == ENTER || key == RETURN) {
+      resetGame();
+      gameState = 1;
     }
+  }
 
-int lives = 3;
+  if (keyCode == LEFT) left = true;
+  if (keyCode == RIGHT) right = true;
+  if (keyCode == UP) up = true;
+  if (keyCode == DOWN) down = true;
+}
 
-      lives--;
-
-      if (lives <= 0) {
-        gameState = 2;
-      }
-text("LIVES: " + lives, 20, 60);
-int score = 0;
-int startTime;
-startTime = millis();
-score = (millis() - startTime) / 1000;
-text("SCORE: " + score, 20, 30);
+void keyReleased() {
+  if (keyCode == LEFT) left = false;
+  if (keyCode == RIGHT) right = false;
+  if (keyCode == UP) up = false;
+  if (keyCode == DOWN) down = false;
+}
